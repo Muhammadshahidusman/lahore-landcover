@@ -1,0 +1,17 @@
+# Secrets and environments
+.env
+.venv/
+
+# Python caches
+__pycache__/
+*.pyc
+
+# Large or licensed inputs (download them, see README)
+*.pth
+data/Eurosat_Dataset/
+data/Lahore_Dataset/
+*.gpkg
+*.zip
+
+# Logs
+logs/

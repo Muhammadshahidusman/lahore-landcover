@@ -1,0 +1,55 @@
+{
+  "n_train": 2248,
+  "train_classes": {
+    "Agricultural": 1185,
+    "Urban": 1053,
+    "Natural": 5,
+    "Water": 5
+  },
+  "init": "imagenet",
+  "stride_px": 16,
+  "cell_m": 160.0,
+  "tile_vs_human": {
+    "h_n": 194,
+    "h_acc5_w": 0.7502185185870229,
+    "h_acc4_w": 0.8486513754016218,
+    "h_acc5": 0.7628865979381443,
+    "h_macro_f1_5": 0.38527950310559006,
+    "h_recall_Urban": 0.9719626168224299,
+    "h_recall_Agricultural": 1.0,
+    "h_recall_Natural": 0.0,
+    "h_recall_Water": 0.25,
+    "h_recall_Other": 0.0
+  },
+  "tile_vs_dynamic_world": {
+    "acc5": 0.8919753086419753,
+    "acc4": 0.993127147766323,
+    "macro_f1_5": 0.48940649158138305,
+    "recall_Urban": 0.9972677595628415,
+    "recall_Agricultural": 0.9960159362549801,
+    "recall_Natural": 0.0,
+    "recall_Water": 0.6666666666666666,
+    "recall_Other": 0.0
+  },
+  "map_vs_human": {
+    "h_n": 194,
+    "h_acc5_w": 0.7378386940864242,
+    "h_acc4_w": 0.8346472488313375,
+    "h_acc5": 0.7474226804123711,
+    "h_macro_f1_5": 0.3284501301935922,
+    "h_recall_Urban": 0.9532710280373832,
+    "h_recall_Agricultural": 1.0,
+    "h_recall_Natural": 0.0,
+    "h_recall_Water": 0.0,
+    "h_recall_Other": 0.0
+  },
+  "area_km2": {
+    "Urban": 791.42,
+    "Agricultural": 936.55,
+    "Natural": 10.62,
+    "Water": 24.35,
+    "Other": 0.0
+  },
+  "mapped_km2": 1762.9440000000002,
+  "runtime_min": 24.2
+}

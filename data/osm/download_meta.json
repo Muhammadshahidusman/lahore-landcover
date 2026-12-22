@@ -1,0 +1,78 @@
+{
+  "snapshot_requested": null,
+  "osmnx_version": "2.0.7",
+  "footprint_wkt": "POLYGON ((73.99801623648077 31.711547251966117, 74.65455220259607 31.715016487944077, 74.6563385508887 31.227355797958616, 74.00319668039295 31.223951898378047, 73.99801623648077 31.711547251966117))",
+  "attribution": "(c) OpenStreetMap contributors, ODbL 1.0",
+  "layer_info": {
+    "natural": {
+      "count": 275,
+      "snapshot_used": null,
+      "tags": {
+        "natural": true
+      },
+      "downloaded_at_utc": "2026-10-13T06:45:54+00:00"
+    },
+    "water": {
+      "count": 85,
+      "snapshot_used": null,
+      "tags": {
+        "water": true
+      },
+      "downloaded_at_utc": "2026-10-13T06:56:08+00:00"
+    },
+    "leisure": {
+      "count": 1227,
+      "snapshot_used": null,
+      "tags": {
+        "leisure": [
+          "garden",
+          "nature_reserve",
+          "park"
+        ]
+      },
+      "downloaded_at_utc": "2026-10-13T07:15:05+00:00"
+    },
+    "buildings": {
+      "count": 29548,
+      "snapshot_used": null,
+      "tags": {
+        "building": true
+      },
+      "downloaded_at_utc": "2026-10-13T07:37:48+00:00"
+    },
+    "roads": {
+      "count": 87021,
+      "snapshot_used": null,
+      "tags": {
+        "highway": [
+          "motorway",
+          "motorway_link",
+          "primary",
+          "primary_link",
+          "residential",
+          "secondary",
+          "secondary_link",
+          "tertiary",
+          "tertiary_link",
+          "trunk",
+          "trunk_link",
+          "unclassified"
+        ]
+      },
+      "downloaded_at_utc": "2026-10-13T07:57:34+00:00"
+    },
+    "waterways": {
+      "count": 449,
+      "snapshot_used": null,
+      "tags": {
+        "waterway": [
+          "canal",
+          "drain",
+          "river",
+          "stream"
+        ]
+      },
+      "downloaded_at_utc": "2026-10-13T08:31:05+00:00"
+    }
+  }
+}

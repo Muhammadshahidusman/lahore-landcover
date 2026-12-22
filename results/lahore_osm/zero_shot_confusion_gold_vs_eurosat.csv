@@ -1,0 +1,7 @@
+gold,AnnualCrop,Forest,HerbaceousVegetation,Highway,Industrial,Pasture,PermanentCrop,Residential,River,SeaLake
+Agricultural,1231,7.0,398,140,23,94,1091,4,24,0.0
+Mixed,93,1.0,380,169,111,9,333,214,39,1.0
+Natural,0,0.0,9,3,0,0,0,0,0,0.0
+Other,5,49.0,250,41,3,0,39,201,6,0.0
+Urban,30,3.0,550,237,240,0,213,920,3,0.0
+Water,1,1.0,4,0,0,3,0,0,6,3.0

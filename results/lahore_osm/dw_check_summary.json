@@ -1,0 +1,27 @@
+{
+  "n_labelled": 200,
+  "files": [
+    "labels_DW01_initials.csv",
+    "labels_DW02_initials.csv",
+    "labels_DW03_initials.csv",
+    "labels_DW04_initials.csv"
+  ],
+  "dw_accuracy_sample": 0.6073619631901841,
+  "dw_accuracy_weighted": 0.7146525771417209,
+  "dw_accuracy_ci_lo": 0.44230263157894734,
+  "dw_accuracy_ci_hi": 0.772461894393032,
+  "n_clear": 163,
+  "dw_kappa": 0.4322721088435374,
+  "human_mixed_share": 0.03,
+  "dw_mixed_agreed_by_human": 0.11428571428571428,
+  "zero_shot_vs_human": {
+    "acc_vs_human": {
+      "source": 0.341,
+      "target": 0.7919
+    },
+    "acc_vs_dw": {
+      "source": 0.341,
+      "target": 0.5934
+    }
+  }
+}

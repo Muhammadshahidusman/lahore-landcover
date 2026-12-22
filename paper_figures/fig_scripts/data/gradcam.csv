@@ -1,0 +1,9 @@
+human,tile_id,norm,predicted,confidence
+Urban,2182,eurosat,HerbaceousVegetation,0.8
+Urban,2182,lahore,Highway,0.515
+Agricultural,3466,eurosat,HerbaceousVegetation,0.717
+Agricultural,3466,lahore,Pasture,0.506
+Natural,6992,eurosat,AnnualCrop,0.686
+Natural,6992,lahore,PermanentCrop,0.488
+Water,1598,eurosat,HerbaceousVegetation,0.949
+Water,1598,lahore,River,0.535

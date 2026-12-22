@@ -1,0 +1,27 @@
+{
+  "crs": "EPSG:32643",
+  "transform": [
+    10.0,
+    0.0,
+    405060.0,
+    0.0,
+    -10.0,
+    3508900.0
+  ],
+  "width": 6221,
+  "height": 5405,
+  "source_tif": "lahore_rgb_2023.tif",
+  "tile": 64,
+  "n_rows": 84,
+  "n_cols": 97,
+  "imagery_window": [
+    "2026-01-01",
+    "2026-03-30"
+  ],
+  "refl_max": 3000.0,
+  "seed": 42,
+  "block_tiles": 8,
+  "buffer_tiles": 1,
+  "test_block_frac": 0.3,
+  "min_valid_frac": 0.95
+}
