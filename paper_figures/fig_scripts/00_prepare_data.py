@@ -137,6 +137,7 @@ def main():
     # 4. Result tables and the final map
     shutil.copy(res / "zero_shot_predictions.csv", DATA)
     shutil.copy(res / "finetune_curves_v2.csv", DATA / "training_runs.csv")
+    shutil.copy(res / "independent_check_curves_runs.csv", DATA / "training_runs_second_sample.csv")
     shutil.copy(res / "map" / "lahore_landcover.tif", DATA / "lahore_landcover_160m.tif")
     pd.Series(json.loads((res / "map" / "map_summary.json").read_text())["area_km2"], name="km2").rename_axis(
         "class").to_csv(DATA / "mapped_area.csv")

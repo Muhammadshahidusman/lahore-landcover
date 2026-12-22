@@ -63,7 +63,7 @@ uv run python tests/test_core.py
 
 **EuroSAT.** Download the RGB version (27,000 JPEG tiles, 64 × 64 px, 10 classes) from https://github.com/phelber/EuroSAT. Put all JPEGs in one flat folder, `data/Eurosat_Dataset/`, named `<Class>_<id>.jpg` (for example `AnnualCrop_12.jpg`).
 
-**Sentinel-2 composite.** Run `notebooks/lahore_data_acquisition.ipynb`. It takes `COPERNICUS/S2_SR_HARMONIZED` from 2026-01-01 to 2026-03-30, keeps scenes under 10 % cloud, masks clouds with the QA60 band, takes the median of bands B4, B3 and B2, and exports it to Google Drive at 10 m in EPSG:32643. The notebook reads the district boundary from an Earth Engine asset, `projects/<GEE_PROJECT_ID>/assets/Lahore_Project/District_Lahore`: upload your own boundary there, or change `ASSET_PATH`. Save the export as `data/Lahore_Dataset/lahore_rgb_2023.tif`. The file name says 2023, but the imagery is from January to March 2026.
+**Sentinel-2 composite.** Run `notebooks/lahore_data_acquisition.ipynb`. It takes `COPERNICUS/S2_SR_HARMONIZED` from 2026-01-01 to 2026-03-30, keeps scenes under 10 % cloud, masks clouds with the QA60 band, takes the median of bands B4, B3 and B2, and exports it to Google Drive at 10 m in EPSG:32643. The notebook reads the district boundary from an Earth Engine asset, `projects/<GEE_PROJECT_ID>/assets/Lahore_Project/District_Lahore`: upload your own boundary there, or change `ASSET_PATH`. The boundary is Lahore District (administrative level 2) from the OCHA Common Operational Datasets (COD-AB), Humanitarian Data Exchange, https://data.humdata.org/dataset/cod-ab-pak, licence CC BY-IGO. Save the export as `data/Lahore_Dataset/lahore_rgb_2023.tif`. The file name says 2023, but the imagery is from January to March 2026.
 
 **OpenStreetMap.** `scripts/02_download_osm.py` downloads the features into `data/osm/lahore_osm.gpkg` through the Overpass API. By default it asks for the OSM state of 2026-02-15, the middle of the imagery window. According to `data/osm/download_meta.json`, the labels in this repository were built from current OSM data downloaded on 2026-10-13 (no snapshot date). OSM keeps changing, so a new download will not match exactly.
 
@@ -93,7 +93,7 @@ Run from the project folder, in this order. Every `work/` and `results/` file in
 | 14 | `uv run python scripts/14_independent_check.py build` then `score` | human sample 2 on fresh test tiles, two interpreters |
 | 15 | `uv run python scripts/15_natural_recheck.py build` then `score` | blind recheck of 40 tiles of sample 1 |
 
-`scripts/04_review_set.py` (`build` / `merge`) is an alternative to step 04b for a fully hand-labelled reference set. It was not used for the results here, and `merge` overwrites `work/gold_labels.csv`. The `curves` command of step 14 belongs to a run that is not finished, and its results are not in this repository.
+`scripts/04_review_set.py` (`build` / `merge`) is an alternative to step 04b for a fully hand-labelled reference set. It was not used for the results here, and `merge` overwrites `work/gold_labels.csv`. Step 07 was repeated with `--save-preds` and the same seeds (`finetune_curves_v3.csv`, `finetune_preds.csv`), and `uv run python scripts/14_independent_check.py curves` scores those runs on sample 2 (`independent_check_curves.csv`, `independent_check_curves_runs.csv`).
 
 The `build` commands write HTML labelling pages. An interpreter labels the tiles on the page without seeing any free label or model output, and exports a CSV into the `returned/` folder. `score` then reads these CSVs.
 
@@ -125,11 +125,11 @@ All numbers are read from the files named. Accuracies against human labels are r
 | Zero-shot, EuroSAT statistics (mean of 3 seeds) | 173 | 39.0 % | 187 | 48.3 % |
 | Zero-shot, Lahore statistics (mean of 3 seeds) | 173 | 79.0 % | 187 | 83.7 % |
 
-In sample 1, Dynamic World's 95 % CI is [44.2, 77.2] and its kappa is 0.43 (`dw_check_summary.json`). Of the 40 tiles that Dynamic World calls Other (its bare ground class), the interpreter put only 2.5 % in Other (`dw_check_per_class.csv`). This led to the rule "bare counts as Urban". Sample 2 was drawn afterwards from test tiles that played no part in choosing the rule.
+In sample 1, Dynamic World's 95 % CI is [59.1, 81.6], and its kappa is 0.43 (`dw_check_summary.json`). Of the 40 tiles that Dynamic World calls Other (its bare ground class), the interpreter put only 2.5 % in Other (`dw_check_per_class.csv`). This led to the rule "bare counts as Urban". Sample 2 was drawn afterwards from test tiles that played no part in choosing the rule.
 
 **OpenStreetMap labels** (`osm_label_quality.csv`). With the default threshold (one class covers at least 60 % of the tile), OSM labels only 433 of 3,738 reference tiles (11.6 %). Where it gives a label, it agrees with the Dynamic World reference on 94.5 % of 385 tiles [89.4, 98.3]. A stricter threshold raises agreement and lowers coverage: at 80 %, 7.6 % coverage and 96.5 % agreement.
 
-**Fine-tuning on free labels** (`finetune_curves_v2.csv`, four-class weighted accuracy against human sample 1, mean of 3 seeds). With Dynamic World labels (bare counted as Urban), ImageNet and EuroSAT starting weights and the random forest baseline all score 82.4 % to 84.6 % at every budget from 25 to 1,000 training tiles. More free labels did not raise accuracy.
+**Fine-tuning on free labels** (`finetune_curves_v2.csv`, four-class weighted accuracy against human sample 1, mean of 3 seeds). With Dynamic World labels (bare counted as Urban), ImageNet and EuroSAT starting weights and the random forest baseline all score 82.4 % to 84.6 % at every budget from 25 to 1,000 training tiles. In sample 1, more free labels did not raise accuracy. On sample 2 (`independent_check_curves.csv`), with 1,000 corrected tiles, EuroSAT weights reached 89.3 %, ImageNet weights 88.4 % and the random forest 83.9 %.
 
 **Final map** (`map/map_summary.json`, `map/area_by_class.csv`). The map was trained on 2,248 pool tiles with Dynamic World labels (bare counted as Urban), starting from ImageNet weights, and is written at 160 m. It covers 1,762.9 km²:
 
